@@ -1,8 +1,28 @@
+"""Menu recommendation logic for the cafe game."""
+
+
 def recommend_menu(drinks, recipes, customer_groups, max_drinks):
+    """Pick the best drink menu for customer groups and prep times.
+
+    Args:
+        drinks (dict): Maps drink names to a dict with 'price' (float)
+            and 'tags' (list of str).
+        recipes (dict): Maps drink names to a dict with 'prep_time' (int)
+            and 'ingredients' (dict of str to int).
+        customer_groups (list): List of dicts with 'budget' (float),
+            'size' (int), and 'preferences' (list of str).
+        max_drinks (int): Max number of drinks allowed on the menu.
+
+    Returns:
+        dict: Best menu details with keys 'menu' (list of str), 'score'
+            (int), 'total_prep_time' (int), and 'unserved_groups' (list of
+            int indices).
+
+    Raises:
+        ValueError: If max_drinks, price, ingredient amount, budget, or
+            size is negative, or if prep_time is 0 or less.
     """
-    Recommend a daily menu based on customer preferences and drink
-    preparation times.
-    """
+    
     if max_drinks < 0:
         raise ValueError("max_drinks cannot be negative.")
     
