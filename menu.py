@@ -161,5 +161,7 @@ sample_groups = [
     {"budget": 4.0, "size": 3, "preferences": ["cold"]},
 ]
 
-result = recommend_menu(sample_drinks, sample_recipes, sample_groups, max_drinks=2)
+result = recommend_menu(
+    sample_drinks, sample_recipes, sample_groups, max_drinks=2
+)
 print(result)
