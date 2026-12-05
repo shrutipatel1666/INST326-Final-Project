@@ -143,3 +143,23 @@ def recommend_menu(drinks, recipes, customer_groups, max_drinks):
         "total_prep_time": best_time,
         "unserved_groups": best_unserved
     }
+
+sample_drinks = {
+    "Latte": {"price": 5.0, "tags": ["hot", "coffee", "milk"]},
+    "Iced Tea": {"price": 3.0, "tags": ["cold", "tea"]},
+    "Espresso": {"price": 3.5, "tags": ["hot", "coffee"]},
+}
+
+sample_recipes = {
+    "Latte": {"prep_time": 4, "ingredients": {"milk": 1, "beans": 1}},
+    "Iced Tea": {"prep_time": 2, "ingredients": {"tea": 1, "water": 1}},
+    "Espresso": {"prep_time": 2, "ingredients": {"beans": 1}},
+}
+
+sample_groups = [
+    {"budget": 6.0, "size": 2, "preferences": ["coffee", "milk"]},
+    {"budget": 4.0, "size": 3, "preferences": ["cold"]},
+]
+
+result = recommend_menu(sample_drinks, sample_recipes, sample_groups, max_drinks=2)
+print(result)
