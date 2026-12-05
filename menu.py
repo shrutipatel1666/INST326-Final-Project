@@ -161,7 +161,11 @@ sample_groups = [
     {"budget": 4.0, "size": 3, "preferences": ["cold"]},
 ]
 
-result = recommend_menu(
-    sample_drinks, sample_recipes, sample_groups, max_drinks=2
+budget = float(input("Budget ($): "))
+pref = input("Preference (e.g. coffee, tea, hot, cold): ").strip()
+
+live_groups = [{"budget": budget, "size": 1, "preferences": [pref]}]
+live_result = recommend_menu(
+    sample_drinks, sample_recipes, live_groups, max_drinks=2
 )
-print(result)
+print(live_result)
