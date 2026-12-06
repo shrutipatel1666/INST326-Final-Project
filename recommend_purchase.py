@@ -66,7 +66,6 @@ def purchase_pack(inventory, balance, pack):
     stay the same. Otherwise, we add the ingredients to our
     inventory and subtract the cost from our balance.
 
-    Primary author: Athena Djan
     Technique: Sequence unpacking
     """
     if pack["cost"] > balance:
