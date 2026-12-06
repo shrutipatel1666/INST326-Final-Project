@@ -4,20 +4,16 @@
 def recommend_menu(drinks, customer_groups, max_drinks=3):
     """Pick the best drink menu for customer groups without prep timers.
 
-    Primary author: Shruti Patel
-    Techniques demonstrated: optional parameters
+    Techniques: optional parameters
 
     Args:
-        drinks (dict): Maps drink names to a dict with 'price' (float)
-            and 'tags' (list of str).
-        customer_groups (list): List of dicts with 'budget' (float),
-            'size' (int), and 'preferences' (list of str).
-        max_drinks (int, optional): Max drinks allowed on the menu.
-            Defaults to 3.
+        drinks: Maps drink names to a dict with 'price' and 'tags'.
+        customer_groups: List of dicts with 'budget', 'size', and
+            'preferences'.
+        max_drinks: Max drinks allowed on the menu. Defaults to 3.
 
     Returns:
-        dict: Best menu details with keys 'menu' (list of str), 'score'
-            (int), and 'unserved_groups' (list of int indices).
+        Best menu details with keys 'menu', 'score', and 'unserved_groups'.
 
     Raises:
         ValueError: If max_drinks, price, budget, or size is negative.
@@ -105,14 +101,13 @@ def recommend_menu(drinks, customer_groups, max_drinks=3):
 def format_menu_summary(result):
     """Turn a menu recommendation result into a short readable message.
 
-    Primary author: Shruti Patel
-    Techniques demonstrated: conditional expressions
+    Techniques: conditional expressions
 
     Args:
-        result (dict): Dictionary returned by recommend_menu.
+        result: Dictionary returned by recommend_menu.
 
     Returns:
-        str: Summary of the recommended menu and match score.
+        Summary of the recommended menu and match score.
     """
     drinks_text = ", ".join(result["menu"]) if result["menu"] else "None"
     return (
