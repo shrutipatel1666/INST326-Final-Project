@@ -1,6 +1,3 @@
-"""Coffee Shop Chaos - order processing function"""
-
-
 def process_orders(orders, inventory, recipes):
     """Choose which orders to serve using available ingredients.
 
@@ -29,15 +26,19 @@ def process_orders(orders, inventory, recipes):
 
     for order in orders:
         drink = order["drink"]
+
         if drink not in recipes:
             raise KeyError(f"No recipe was found for {drink}.")
 
     # Each order can be included or skipped.
     all_plans = [[]]
+
     for position in range(len(orders)):
         new_plans = []
+
         for plan in all_plans:
             new_plans.append(plan + [position])
+
         all_plans.extend(new_plans)
 
     best_plan = []
@@ -45,6 +46,7 @@ def process_orders(orders, inventory, recipes):
 
     for plan in all_plans:
         remaining = {}
+
         for ingredient in inventory:
             remaining[ingredient] = inventory[ingredient]
 
@@ -56,18 +58,19 @@ def process_orders(orders, inventory, recipes):
             ingredients = recipes[order["drink"]]["ingredients"]
 
             required = set()
+
             for ingredient, quantity in ingredients.items():
                 if quantity > 0:
                     required.add(ingredient)
 
-            # Set difference finds required names missing from stock.
+            # Set difference finds missing ingredient names.
             missing = required - set(remaining)
 
             if missing:
                 can_serve = False
                 break
 
-            # Existing ingredients must also have enough units.
+            # Check ingredient quantities too.
             for ingredient in required:
                 if remaining[ingredient] < ingredients[ingredient]:
                     can_serve = False
@@ -89,9 +92,11 @@ def process_orders(orders, inventory, recipes):
 
         if len(plan) > len(best_plan):
             is_better = True
+
         elif len(plan) == len(best_plan):
             if revenue > best_revenue:
                 is_better = True
+
             elif revenue == best_revenue:
                 if plan < best_plan:
                     is_better = True
@@ -113,6 +118,7 @@ def process_orders(orders, inventory, recipes):
             for ingredient, quantity in ingredients.items():
                 if quantity > 0:
                     inventory[ingredient] -= quantity
+
         else:
             not_served.append(order["order_id"])
 
