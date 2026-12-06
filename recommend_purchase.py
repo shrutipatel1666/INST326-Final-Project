@@ -1,3 +1,5 @@
+# ATHENA'S PART: INGREDIENT PURCHASES
+
 def recommend_purchases(inventory, recipes, predicted_sales, prices, budget):
     """
     This function helps us figure out what ingredients we
@@ -7,10 +9,13 @@ def recommend_purchases(inventory, recipes, predicted_sales, prices, budget):
     It returns the recommended purchases, the total cost,
     and how many drinks we can make without going over budget.
 
-    Primary author: Athena Djan
     Technique: Dictionary comprehension
     """
-    available = inventory.copy()
+    available = {}
+
+    for ingredient in inventory:
+        available[ingredient] = inventory[ingredient]
+
     purchases = {}
     total_cost = 0
 
@@ -23,7 +28,7 @@ def recommend_purchases(inventory, recipes, predicted_sales, prices, budget):
             needed = {}
             cost = 0
 
-            # Check what ingredients we need to buy
+            # Check what ingredients we need to buy.
             for ingredient in recipe:
                 amount = recipe[ingredient]
                 current = available.get(ingredient, 0)
@@ -33,18 +38,21 @@ def recommend_purchases(inventory, recipes, predicted_sales, prices, budget):
                     needed[ingredient] = missing
                     cost += missing * prices[ingredient]
 
-            # Make sure we have enough money
+            # Make sure we have enough money.
             if total_cost + cost <= budget:
-
                 for ingredient in needed:
                     quantity = needed[ingredient]
 
-                    purchases[ingredient] = purchases.get(ingredient, 0) + quantity
-                    available[ingredient] = available.get(ingredient, 0) + quantity
+                    purchases[ingredient] = (
+                        purchases.get(ingredient, 0) + quantity
+                    )
+                    available[ingredient] = (
+                        available.get(ingredient, 0) + quantity
+                    )
 
                 total_cost += cost
 
-                # Remove ingredients used for the drink
+                # Remove ingredients used for the drink.
                 for ingredient in recipe:
                     available[ingredient] -= recipe[ingredient]
 
@@ -77,3 +85,128 @@ def purchase_pack(inventory, balance, pack):
     balance -= pack["cost"]
 
     return True, round(balance, 2)
+
+
+# SMALL DEMO: RUN ALL THREE PARTS TOGETHER
+
+if __name__ == "__main__":
+    drinks = {
+        "Latte": {
+            "price": 5.0,
+            "tags": ["hot", "coffee", "milk"]
+        },
+        "Iced Tea": {
+            "price": 3.0,
+            "tags": ["cold", "tea"]
+        },
+        "Espresso": {
+            "price": 3.5,
+            "tags": ["hot", "coffee"]
+        }
+    }
+
+    recipes = {
+        "Latte": {
+            "ingredients": {"beans": 1, "milk": 1}
+        },
+        "Iced Tea": {
+            "ingredients": {"tea": 1, "water": 1}
+        },
+        "Espresso": {
+            "ingredients": {"beans": 1}
+        }
+    }
+
+    customer_groups = [
+        {
+            "budget": 6,
+            "size": 2,
+            "preferences": ["coffee", "milk"]
+        },
+        {
+            "budget": 4,
+            "size": 3,
+            "preferences": ["cold"]
+        }
+    ]
+
+    inventory = {
+        "beans": 0,
+        "milk": 1,
+        "tea": 0,
+        "water": 0
+    }
+
+    prices = {
+        "beans": 1.0,
+        "milk": 1.0,
+        "tea": 0.5,
+        "water": 0.25
+    }
+
+    balance = 10.0
+
+    print("COFFEE SHOP CHAOS - SMALL DEMO")
+    print(f"Starting balance: ${balance:.2f}")
+    print("Starting ingredients:", inventory)
+
+    # SHRUTI: recommend the menu.
+    print("\nSHRUTI - MENU RECOMMENDATION")
+
+    menu_result = recommend_menu(
+        drinks, customer_groups, max_drinks=2
+    )
+    print(format_menu_summary(menu_result))
+
+    # These customers want two lattes and three iced teas.
+    sample_requests = [
+        "Latte",
+        "Latte",
+        "Iced Tea",
+        "Iced Tea",
+        "Iced Tea"
+    ]
+
+    orders = []
+    predicted_sales = {}
+
+    for drink in menu_result["menu"]:
+        predicted_sales[drink] = 0
+
+    for drink in sample_requests:
+        if drink in menu_result["menu"]:
+            orders.append({
+                "order_id": len(orders) + 1,
+                "drink": drink,
+                "price": drinks[drink]["price"]
+            })
+            predicted_sales[drink] += 1
+
+    # ATHENA: recommend and buy the ingredients.
+    print("\nATHENA - RECOMMENDED PURCHASES")
+
+    recommendation = recommend_purchases(
+        inventory,
+        recipes,
+        predicted_sales,
+        prices,
+        balance
+    )
+
+    for ingredient, quantity in recommendation["purchases"].items():
+        print(f"Buy {quantity} {ingredient}")
+
+    print(f"Purchase cost: ${recommendation['total_cost']:.2f}")
+
+    pack = {
+        "cost": recommendation["total_cost"],
+        "ingredients": recommendation["purchases"]
+    }
+
+    purchased, balance = purchase_pack(inventory, balance, pack)
+
+    if purchased:
+        print(f"Balance after buying: ${balance:.2f}")
+    else:
+        print("Not enough money. No ingredients were purchased.")
+
