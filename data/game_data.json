@@ -1,0 +1,20 @@
+{
+  "drinks": {
+    "Latte": {"price": 5.0, "tags": ["hot", "coffee", "milk"]},
+    "Iced Tea": {"price": 3.0, "tags": ["cold", "tea"]},
+    "Espresso": {"price": 3.5, "tags": ["hot", "coffee"]}
+  },
+  "recipes": {
+    "Latte": {"ingredients": {"beans": 1, "milk": 1}},
+    "Iced Tea": {"ingredients": {"tea": 1, "water": 1}},
+    "Espresso": {"ingredients": {"beans": 1}}
+  },
+  "customer_groups": [
+    {"budget": 6.0, "size": 2, "preferences": ["coffee", "milk"]},
+    {"budget": 4.0, "size": 3, "preferences": ["cold"]}
+  ],
+  "inventory": {"beans": 0, "milk": 1, "tea": 0, "water": 0},
+  "prices": {"beans": 1.0, "milk": 1.0, "tea": 0.5, "water": 0.25},
+  "balance": 10.0,
+  "sample_requests": ["Latte", "Latte", "Iced Tea", "Iced Tea", "Iced Tea"]
+}

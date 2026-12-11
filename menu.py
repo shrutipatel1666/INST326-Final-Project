@@ -4,7 +4,8 @@
 def recommend_menu(drinks, customer_groups, max_drinks=3):
     """Pick the best drink menu for customer groups without prep timers.
 
-    Techniques: optional parameters
+    Primary author: Shruti
+    Techniques claimed: optional parameters
 
     Args:
         drinks: Maps drink names to a dict with 'price' and 'tags'.
@@ -36,7 +37,6 @@ def recommend_menu(drinks, customer_groups, max_drinks=3):
             unserved.append(i)
         return {"menu": [], "score": 0, "unserved_groups": unserved}
 
-    # Build all valid menu combinations up to max_drinks (1, 2, or 3 drinks)
     all_menus = [[]]
     limit = min(max_drinks, len(drink_names))
 
@@ -79,11 +79,13 @@ def recommend_menu(drinks, customer_groups, max_drinks=3):
             else:
                 unserved.append(g_index)
 
-        # Pick higher score; break ties by fewer drinks, then alphabetically
-        if (menu_score > best_score or
-                (menu_score == best_score and len(menu) < len(best_menu)) or
-                (menu_score == best_score and len(menu) == len(best_menu) and
-                 menu < best_menu)):
+        tie_fewer = menu_score == best_score and len(menu) < len(best_menu)
+        tie_alpha = (
+            menu_score == best_score
+            and len(menu) == len(best_menu)
+            and menu < best_menu
+        )
+        if menu_score > best_score or tie_fewer or tie_alpha:
             best_score = menu_score
             best_menu = menu
             best_unserved = unserved
@@ -94,14 +96,15 @@ def recommend_menu(drinks, customer_groups, max_drinks=3):
     return {
         "menu": best_menu,
         "score": best_score,
-        "unserved_groups": best_unserved
+        "unserved_groups": best_unserved,
     }
 
 
 def format_menu_summary(result):
     """Turn a menu recommendation result into a short readable message.
 
-    Techniques: conditional expressions
+    Primary author: Shruti
+    Techniques claimed: conditional expressions
 
     Args:
         result: Dictionary returned by recommend_menu.
@@ -115,17 +118,3 @@ def format_menu_summary(result):
         f"Score: {result['score']} | "
         f"Unserved groups: {len(result['unserved_groups'])}"
     )
-
-
-if __name__ == "__main__":
-    sample_drinks = {
-        "Latte": {"price": 5.0, "tags": ["hot", "coffee", "milk"]},
-        "Iced Tea": {"price": 3.0, "tags": ["cold", "tea"]},
-        "Espresso": {"price": 3.5, "tags": ["hot", "coffee"]},
-    }
-    sample_groups = [
-        {"budget": 6.0, "size": 2, "preferences": ["coffee", "milk"]},
-        {"budget": 4.0, "size": 3, "preferences": ["cold"]},
-    ]
-    demo = recommend_menu(sample_drinks, sample_groups, max_drinks=2)
-    print(format_menu_summary(demo))
