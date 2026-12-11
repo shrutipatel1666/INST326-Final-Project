@@ -21,3 +21,15 @@ Open a terminal, go into the project folder, and run:
   cash balance, and remaining inventory.
 
 ## Annotated Bibliography
+
+## Attribution
+
+| Method/function | Primary author | Techniques demonstrated |
+| --- | --- | --- |
+| recommend_purchases | Athena Djan | Comprehensions or generator expressions |
+| purchase_pack | Athena Djan | Sequence unpacking |
+| recommend_menu | Shruti Patel | Optional parameters and/or keyword arguments |
+| format_menu_summary | Shruti Patel | Conditional expressions |
+| process_orders | Ashlyn Chandra | Set operations, f-strings containing expressions |
+
+The functions `run_cli` and `load_game_data` were shared contributions by Team Beryllium and are not being claimed for individual credit.
