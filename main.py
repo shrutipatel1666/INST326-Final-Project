@@ -1,12 +1,11 @@
 """CLI entry point for Coffee Shop Chaos."""
 
 import json
-from pathlib import Path
 from menu import format_menu_summary, recommend_menu
-from order_processing import process_orders
+from order_processing import process_orders, analyze_daily_performance
 from recommend_purchase import purchase_pack, recommend_purchases
 
-DATA_FILE = Path("data/game_data.json")
+DATA_FILE = "data/game_data.json"
 
 def ask_choice(prompt, options):
     """Prompt the user until they enter a valid option key."""
@@ -84,12 +83,22 @@ def run_cli(data):
         print("Skipped purchase.")
 
     outcome = process_orders(orders, inventory, recipes)
+    
+    # Add sales revenue to the balance after purchases.
+    balance = round(balance + outcome["revenue"], 2)
+
     print("\nORDER RESULTS")
     print("Served orders:", outcome["served"])
     print("Unserved orders:", outcome["not_served"])
     print(f"Revenue: ${outcome['revenue']:.2f}")
     print(f"Ending balance: ${balance:.2f}")
     print("Ending inventory:", inventory)
+
+    # Use your second function to analyze the results.
+    performance = analyze_daily_performance(orders, outcome)
+
+    print("\nDAILY PERFORMANCE")
+    print(performance["report"])
 
 
 if __name__ == "__main__":
