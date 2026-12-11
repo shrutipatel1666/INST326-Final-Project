@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 from menu import format_menu_summary, recommend_menu
-from order_processing import ask_choice, process_orders
+from order_processing import process_orders
 from recommend_purchase import purchase_pack, recommend_purchases
 
 DATA_FILE = Path("data/game_data.json")
