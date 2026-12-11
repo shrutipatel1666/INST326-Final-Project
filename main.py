@@ -3,11 +3,19 @@
 import json
 from pathlib import Path
 from menu import format_menu_summary, recommend_menu
-from orders import ask_choice, process_orders
-from purchases import purchase_pack, recommend_purchases
+from order_processing import ask_choice, process_orders
+from recommend_purchase import purchase_pack, recommend_purchases
 
 DATA_FILE = Path("data/game_data.json")
 
+def ask_choice(prompt, options):
+    """Prompt the user until they enter a valid option key."""
+    while True:
+        choice = input(prompt).strip()
+        if choice in options:
+            return choice
+        valid = ", ".join(options.keys())
+        print(f"Invalid choice. Please enter one of: {valid}")
 
 def load_game_data(path=DATA_FILE):
     """Load game data from a JSON file.
